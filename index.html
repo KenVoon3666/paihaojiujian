@@ -278,7 +278,7 @@ details.more{margin-top:16px}details.more summary{min-height:48px;display:flex;a
 <div class="step"><b>2</b><div><p style="margin:0 0 8px">回到这里，按下面的按钮。app 会自动认出是哪一家的钥匙，测试好就存起来。</p>
 <button class="big" data-a="aiPaste" id="aiPasteB">贴上，自动连接</button></div></div>
 <p class="mut">钥匙只存在这部手机里。Gemini 免费版的资料可能会被 Google 用来改进服务。</p>
-<details id="aiAdv"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">已经有 ChatGPT、Claude、豆包的钥匙，或者贴不上？</summary>
+<details id="aiAdv" class="more"><summary>▸ 按了没反应？按这里换个方法</summary>
 <label>用哪一家 AI</label><div class="seg" id="aiProv"></div>
 <p class="mut" id="aiNote"></p>
 <label for="gKey">API key</label><input type="text" id="gKey" placeholder="贴上你的 key" autocomplete="off" spellcheck="false">
@@ -414,7 +414,16 @@ try{Object.assign(brand,JSON.parse(localStorage.getItem('phj-brand')||'{}'))}cat
 const S={view:'home',draft:null,proj:null,work:null,dirty:false,tab:'edit',plat:'fb',cap:'',bdraft:null};
 let sample=null,tts=null,dl=null;
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const MODELS=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-2.5-flash'];
+let MODELS=['gemini-flash-latest','gemini-2.5-flash','gemini-flash-lite-latest','gemini-2.5-flash-lite'];
+function tmo(ms,sig){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);if(sig)sig.addEventListener('abort',()=>c.abort());return {signal:c.signal,done:()=>clearTimeout(t)}}
+async function gemPick(key){const tt=tmo(20000);let r;
+try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':key},signal:tt.signal})}catch(e){tt.done();throw {code:'network',message:e&&e.name==='AbortError'?'Google 太久没回应。请检查网络（Wi-Fi 或数据），再按一次':'连不上 Google，请检查网络'}}
+tt.done();const d=await r.json().catch(()=>({}));
+if(!r.ok){const msg=(d.error&&d.error.message)||String(r.status);if(r.status===400||r.status===401||r.status===403||/api key/i.test(msg))throw {code:'key',message:'这个钥匙不能用。回 AI Studio 再按一次复制，或建一个新的钥匙'};throw {code:r.status,message:'Google 回错误：'+msg}}
+const ok=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>String(m.name||'').replace(/^models\//,'')).filter(n=>/^gemini-/.test(n)&&/flash/.test(n)&&!/image|tts|audio|live|embed|think|exp/.test(n));
+const ver=n=>{const v=(n.match(/gemini-(\d+(?:\.\d+)?)/)||[])[1];return v?+v:0};
+ok.sort((a,b)=>(/preview/.test(a)-/preview/.test(b))||(/lite/.test(a)-/lite/.test(b))||(ver(b)-ver(a))||(a.length-b.length));
+if(ok.length)MODELS=[...ok.slice(0,4),...MODELS.filter(m=>!ok.includes(m))];return ok[0]||''}
 const b64=blob=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(blob)});
 function makeGemini(key,fixed){
 let good=fixed||LS.get('phj-gmodel');
@@ -422,10 +431,11 @@ async function call(input,opts,json){opts=opts||{};
 const parts=[{text:typeof input==='string'?input:input.map(m=>m.content).join('\n\n')}];
 for(const im of (opts.images||[]))parts.push({inline_data:{mime_type:im.type||'image/jpeg',data:await b64(im)}});
 const body={contents:[{role:'user',parts}]};if(json)body.generationConfig={responseMimeType:'application/json'};
-const list=fixed?[fixed]:good&&MODELS.includes(good)?[good,...MODELS.filter(m=>m!==good)]:MODELS;let last=null;
-for(const m of list){let r;
-try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body),signal:opts.signal})}
-catch(e){throw {code:'network',message:'连不上 AI，请检查网络'}}
+const list=fixed?[fixed]:good?[good,...MODELS.filter(m=>m!==good)]:MODELS;let last=null;
+for(const m of list){let r;const tt=tmo(opts.timeout||60000,opts.signal);
+try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body),signal:tt.signal})}
+catch(e){tt.done();if(e&&e.name==='AbortError'&&!(opts.signal&&opts.signal.aborted)){last={code:'timeout',message:'AI 太久没回应，请检查网络再试'};continue}throw {code:'network',message:'连不上 AI，请检查网络'}}
+tt.done();
 if(r.ok){const d=await r.json();const t=((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).map(x=>x.text||'').join('');if(!t)throw {code:'empty',message:'AI 没有回应，再试一次'};if(m!==good){good=m;LS.set('phj-gmodel',m)}return t}
 const err=await r.json().catch(()=>({}));const msg=(err.error&&err.error.message)||String(r.status);last={code:r.status,message:msg};
 if(r.status===401||r.status===403||/api key/i.test(msg))throw {code:'key',message:'AI key 不对，请到「我的品牌」重新贴一次'};
@@ -1042,11 +1052,11 @@ case 'aiClose':$('#aiOv').classList.add('hide');rAIState();break;
 case 'aiPaste':{let k='';try{k=(await navigator.clipboard.readText()||'').trim()}catch(err){}
 if(!k){$('#aiAdv').open=true;$('#gKey').focus();toast('贴不进来。请在下面的格子里长按，选「贴上」，再按「测试并保存」');break}
 k=k.replace(/^["'“”]+|["'“”]+$/g,'').split(/\s+/).find(x=>x.length>=20)||k.split(/\s+/)[0];const pv=detectProv(k);if(!pv){toast('这看起来不像 AI 钥匙，请回去 AI Studio 再按一次复制');break}
-S.aiD.prov=pv;S.aiD.keys[pv]=k;rAI();b.textContent='连接中…';b.disabled=true;
-try{const ai=buildAI(S.aiD);const t=await ai('只回一个字：好');setAI(S.aiD);LS.set('phj-gmodel',pv==='gemini'?LS.get('phj-gmodel')||'':'');rAIState();toast('接上 '+PROV[pv].n+' 了，可以开始做视频');setTimeout(()=>$('#aiOv').classList.add('hide'),900)}
+S.aiD.prov=pv;S.aiD.keys[pv]=k;rAI();b.textContent='检查钥匙中…';b.disabled=true;
+try{if(pv==='gemini'){const gm=await gemPick(k);if(gm)LS.set('phj-gmodel',gm);b.textContent='试一下 AI…'}const ai=buildAI(S.aiD);const t=await ai('只回一个字：好',{timeout:30000});setAI(S.aiD);rAIState();toast('接上 '+PROV[pv].n+' 了，可以开始做视频');setTimeout(()=>$('#aiOv').classList.add('hide'),900)}
 catch(err){toast((err&&err.message)||'连接失败');$('#aiAdv').open=true}
 b.textContent='贴上，自动连接';b.disabled=false;break}
-case 'keyTest':{grabAI();const ai=buildAI(S.aiD);if(!ai)return toast('先填好 key'+(S.aiD.prov==='doubao'||S.aiD.prov==='other'?'、网址和模型名称':''));b.textContent='测试中…';try{const t=await ai('只回一个字：好');setAI(S.aiD);rAIState();toast('接上 '+PROV[S.aiD.prov].n+' 了');setTimeout(()=>$('#aiOv').classList.add('hide'),900)}catch(err){toast((err&&err.message)||'测试失败')}b.textContent='测试并保存';break}
+case 'keyTest':{grabAI();if(S.aiD.prov==='gemini'&&(S.aiD.keys.gemini||'').trim()&&!(S.aiD.model.gemini||'').trim()){b.textContent='检查钥匙中…';try{const gm=await gemPick(S.aiD.keys.gemini.trim());if(gm)LS.set('phj-gmodel',gm)}catch(err){b.textContent='测试并保存';toast(err.message);break}}const ai=buildAI(S.aiD);if(!ai)return toast('先填好 key'+(S.aiD.prov==='doubao'||S.aiD.prov==='other'?'、网址和模型名称':''));b.textContent='测试中…';try{const t=await ai('只回一个字：好');setAI(S.aiD);rAIState();toast('接上 '+PROV[S.aiD.prov].n+' 了');setTimeout(()=>$('#aiOv').classList.add('hide'),900)}catch(err){toast((err&&err.message)||'测试失败')}b.textContent='测试并保存';break}
 case 'lgPick':$('#fLogo').click();break;
 case 'lgDel':S.bdraft.logo='';rBrand();break;
 case 'wzPrev':wzGo(wz-1);break;
