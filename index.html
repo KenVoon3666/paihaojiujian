@@ -64,7 +64,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:900;display:flex;align-items:cente
 <button class="tile" data-a="demo"><b>先试一条</b><span>用示例素材走一遍，不用自己拍</span></button>
 </div>
 <button class="tile" data-a="newLife" style="width:100%;margin-top:12px;background:linear-gradient(135deg,#1b2a4a,#c2410c);color:#fff;min-height:110px"><b style="font-size:20px">拍了美景，马上变酷炫短片</b><span style="color:#ffe7d6">旅行、风景、探店、聚会、生活日常。电影感、胶片、快剪，做好直接发 IG / TikTok</span></button>
-<button class="tile hide" id="keyWarn" data-a="brand" style="width:100%;margin-top:12px;border:2px solid var(--br)"><b>还没接上 AI</b><span>按这里，在「AI 设定」选 Gemini、ChatGPT、Claude 或豆包，贴上 key，AI 排片、改片、写文案才会动</span></button>
+<button class="tile hide" id="keyWarn" data-a="aiOpen" style="width:100%;margin-top:12px;border:2px solid var(--br)"><b>还没接上 AI（按这里，两步完成）</b><span>接上以后，AI 才会帮你看照片、排顺序、写字幕和文案</span></button>
 <section class="card"><h2>我的作品</h2><div id="works"><p class="empty">还没有作品。点上面的「+ 新建视频」开始。</p></div></section>
 <p class="mut">作品存在这部手机的浏览器里，换手机或清除浏览器资料就会不见，记得下载。</p>
 </main>
@@ -214,6 +214,8 @@ textarea,input[type=text]{width:100%;border:1.5px solid var(--line);background:v
 .sres{display:grid;gap:6px}
 .sopt{text-align:start;min-height:44px;padding:8px 14px;border-radius:12px;background:var(--chip);font-size:15px}
 .sopt.top{background:var(--br);color:#fff;font-weight:700}
+.step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;margin:14px 0}
+.step>b{width:32px;height:32px;border-radius:50%;background:var(--br);color:#fff;display:grid;place-items:center}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90vw}
 </style>
 <div class="ov hide" id="busy"><div class="box" style="text-align:center"><div class="spin"></div><b id="bT">AI 正在看你的素材</b><div class="pbar"><i id="bP"></i></div><p class="mut" id="bS">请保持这个页面开着，一般一两分钟就好。</p><p class="mut">剪辑时不要切去别的 App 或锁屏，否则要重新剪。</p></div></div>
@@ -227,14 +229,8 @@ textarea,input[type=text]{width:100%;border:1.5px solid var(--line);background:v
 <label for="bAddr">地址（可以留空）</label><input type="text" id="bAddr" placeholder="例如：Jalan SS2/24, Petaling Jaya">
 <label for="bHandle">生活分享用的署名（例如 IG 名字）</label><input type="text" id="bHandle" placeholder="例如：@kenvoon">
 <label>品牌颜色</label><div class="seg" id="bCol"></div>
-<h2 style="margin-top:18px">AI 设定</h2>
-<label>用哪一家 AI</label><div class="seg" id="aiProv"></div>
-<p class="mut" id="aiNote"></p>
-<label for="gKey">API key（只存在这部手机里）</label><input type="text" id="gKey" placeholder="贴上你的 key" autocomplete="off" spellcheck="false">
-<div id="aiBaseW"><label for="aiBase">网址（Base URL）</label><input type="text" id="aiBase" autocomplete="off" spellcheck="false"></div>
-<label for="aiModel">模型名称（可以留空用默认）</label><input type="text" id="aiModel" autocomplete="off" spellcheck="false">
-<p class="mut" id="aiHelp"></p>
-<div class="chips"><button class="chip" data-a="keyTest">测试</button></div>
+<h2 style="margin-top:18px">AI</h2>
+<button class="btn soft" data-a="aiOpen" style="width:100%" id="aiState">接上 AI</button>
 <div class="chips" style="margin-top:16px"><button class="btn" data-a="brandSave">保存</button><button class="btn soft" data-a="brandClose">取消</button></div>
 </div></div>
 <div class="ov hide" id="blurOv"><div class="box" style="width:min(560px,100%)"><h2>检查打码位置</h2>
@@ -242,6 +238,23 @@ textarea,input[type=text]{width:100%;border:1.5px solid var(--line);background:v
 <div class="seg" data-k="bsz" id="bxSize"></div>
 <div id="bxList"></div>
 <div class="chips" style="position:sticky;bottom:0;background:var(--card);padding:8px 0"><button class="btn soft" data-a="bxAI">AI 重新找一次</button><button class="btn" data-a="bxDone">完成</button></div>
+</div></div>
+<div class="ov hide" id="aiOv"><div class="box"><h2>接上 AI（只要做一次）</h2>
+<p class="mut" style="margin:0 0 6px" id="aiStatus"></p>
+<div class="step"><b>1</b><div><p style="margin:0 0 8px">拿一个免费的 Google Gemini 钥匙。用你的 Google 账号登录，按「Create API key」，再按复制。</p>
+<a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">打开 Google AI Studio</a></div></div>
+<div class="step"><b>2</b><div><p style="margin:0 0 8px">回到这里，按下面的按钮。app 会自动认出是哪一家的钥匙，测试好就存起来。</p>
+<button class="big" data-a="aiPaste" id="aiPasteB">贴上，自动连接</button></div></div>
+<p class="mut">钥匙只存在这部手机里。Gemini 免费版的资料可能会被 Google 用来改进服务。</p>
+<details id="aiAdv"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">已经有 ChatGPT、Claude、豆包的钥匙，或者贴不上？</summary>
+<label>用哪一家 AI</label><div class="seg" id="aiProv"></div>
+<p class="mut" id="aiNote"></p>
+<label for="gKey">API key</label><input type="text" id="gKey" placeholder="贴上你的 key" autocomplete="off" spellcheck="false">
+<div id="aiBaseW"><label for="aiBase">网址（Base URL）</label><input type="text" id="aiBase" autocomplete="off" spellcheck="false"></div>
+<label for="aiModel">模型名称（可以留空用默认）</label><input type="text" id="aiModel" autocomplete="off" spellcheck="false">
+<p class="mut" id="aiHelp"></p>
+<div class="chips"><button class="chip" data-a="keyTest">测试并保存</button></div></details>
+<div class="chips" style="margin-top:14px"><button class="btn soft" data-a="aiClose">关闭</button></div>
 </div></div>
 <input type="file" id="fSong" accept="audio/*" class="hide">
 <input type="file" id="fVoice" accept="audio/*,video/*" class="hide">
@@ -854,7 +867,10 @@ pv.addEventListener('pause',()=>{try{tts&&tts.stop()}catch(e){}});
 pv.addEventListener('timeupdate',()=>{const p=S.proj;if(!p||!p.set.voice||!tts||pv.paused)return;const {tl}=timeline(p);const t=pv.currentTime;const i=tl.findIndex(x=>t>=x.t0&&t<x.t0+x.dur);if(i>=0&&i!==vIdx){vIdx=i;const tx=tl[i].vid?'':tl[i].narration;if(tx)tts.speak(tx,{language:{zh:'zh',en:'en',ms:'ms'}[p.set.lang],rate:1.1}).catch(()=>{})}});
 
 /* ---------- brand ---------- */
-function openBrand(){S.bdraft={...brand};$('#bName').value=brand.name;$('#bPhone').value=brand.phone;$('#bAddr').value=brand.addr;S.aiD=JSON.parse(JSON.stringify(AI));rAI();$('#bHandle').value=brand.handle||'';rBrand();$('#brandOv').classList.remove('hide')}
+function openBrand(){S.bdraft={...brand};$('#bName').value=brand.name;$('#bPhone').value=brand.phone;$('#bAddr').value=brand.addr;rAIState();$('#bHandle').value=brand.handle||'';rBrand();$('#brandOv').classList.remove('hide')}
+function detectProv(k){if(/^AIza[\w-]{20,}$/.test(k))return 'gemini';if(/^sk-ant-/.test(k))return 'claude';if(/^sk-[\w-]{20,}$/.test(k))return 'openai';return ''}
+function openAI(){S.aiD=JSON.parse(JSON.stringify(AI));rAI();rAIState();$('#aiAdv').open=false;$('#aiOv').classList.remove('hide')}
+function rAIState(){const on=!!sample,t=on?'已接上：'+PROV[AI.prov].n:'还没接上 AI';const a=document.getElementById('aiStatus');if(a)a.textContent=on?t+'。想换别家，在下面重新贴一次钥匙就行。':'按两步就好，大约 1 分钟。';const s2=document.getElementById('aiState');if(s2)s2.textContent=on?t+'（按这里更换）':'接上 AI（两步完成）'}
 function grabAI(){const c=S.aiD,p=c.prov;c.keys[p]=$('#gKey').value.trim();c.model[p]=$('#aiModel').value.trim();if(p==='doubao'||p==='other')c.base[p]=$('#aiBase').value.trim()}
 function rAI(){const c=S.aiD,p=c.prov,o=PROV[p];$('#aiProv').innerHTML=Object.entries(PROV).map(([k,v])=>`<button data-prov="${k}" class="${k===p?'on':''}">${v.n}</button>`).join('');
 $('#aiNote').textContent=o.note;$('#gKey').value=c.keys[p]||'';$('#aiModel').value=c.model[p]||'';$('#aiModel').placeholder=o.m||(p==='gemini'?'自动选最新的 Flash':'例如：模型名称');
@@ -928,8 +944,17 @@ case 'demo':newDraft();$('#desc').value=IND[S.draft.ind].d;S.draft.desc=$('#desc
 case 'demoHere':if(S.draft.media.length)return toast('已经有素材了');if(!$('#desc').value.trim()){$('#desc').value=IND[S.draft.ind].d;S.draft.desc=$('#desc').value}await addFiles(await demoFiles(S.draft.ind));break;
 case 'brand':openBrand();break;
 case 'brandClose':$('#brandOv').classList.add('hide');break;
-case 'brandSave':brand={...S.bdraft,name:$('#bName').value.trim(),phone:$('#bPhone').value.trim(),addr:$('#bAddr').value.trim(),handle:$('#bHandle').value.trim()};try{localStorage.setItem('phj-brand',JSON.stringify(brand))}catch(e){}grabAI();setAI(S.aiD);LS.set('phj-gmodel','');$('#brandOv').classList.add('hide');renderWorks();toast('已保存');break;
-case 'keyTest':{grabAI();const ai=buildAI(S.aiD);if(!ai)return toast('先填好 key'+(S.aiD.prov==='doubao'||S.aiD.prov==='other'?'、网址和模型名称':''));b.textContent='测试中…';try{const t=await ai('只回一个字：好');toast(PROV[S.aiD.prov].n+' 可以用了，回：'+t.text.trim().slice(0,10))}catch(err){toast((err&&err.message)||'测试失败')}b.textContent='测试';break}
+case 'brandSave':brand={...S.bdraft,name:$('#bName').value.trim(),phone:$('#bPhone').value.trim(),addr:$('#bAddr').value.trim(),handle:$('#bHandle').value.trim()};try{localStorage.setItem('phj-brand',JSON.stringify(brand))}catch(e){}$('#brandOv').classList.add('hide');renderWorks();toast('已保存');break;
+case 'aiOpen':openAI();break;
+case 'aiClose':$('#aiOv').classList.add('hide');rAIState();break;
+case 'aiPaste':{let k='';try{k=(await navigator.clipboard.readText()||'').trim()}catch(err){}
+if(!k){$('#aiAdv').open=true;$('#gKey').focus();toast('贴不进来。请在下面的格子里长按，选「贴上」，再按「测试并保存」');break}
+k=k.split(/\s+/)[0];const pv=detectProv(k);if(!pv){toast('这看起来不像 AI 钥匙，请回去 AI Studio 再按一次复制');break}
+S.aiD.prov=pv;S.aiD.keys[pv]=k;rAI();b.textContent='连接中…';b.disabled=true;
+try{const ai=buildAI(S.aiD);const t=await ai('只回一个字：好');setAI(S.aiD);LS.set('phj-gmodel',pv==='gemini'?LS.get('phj-gmodel')||'':'');rAIState();toast('接上 '+PROV[pv].n+' 了，可以开始做视频');setTimeout(()=>$('#aiOv').classList.add('hide'),900)}
+catch(err){toast((err&&err.message)||'连接失败');$('#aiAdv').open=true}
+b.textContent='贴上，自动连接';b.disabled=false;break}
+case 'keyTest':{grabAI();const ai=buildAI(S.aiD);if(!ai)return toast('先填好 key'+(S.aiD.prov==='doubao'||S.aiD.prov==='other'?'、网址和模型名称':''));b.textContent='测试中…';try{const t=await ai('只回一个字：好');setAI(S.aiD);rAIState();toast('接上 '+PROV[S.aiD.prov].n+' 了');setTimeout(()=>$('#aiOv').classList.add('hide'),900)}catch(err){toast((err&&err.message)||'测试失败')}b.textContent='测试并保存';break}
 case 'lgPick':$('#fLogo').click();break;
 case 'lgDel':S.bdraft.logo='';rBrand();break;
 case 'gen':{const p=S.draft;if(!p.media.length)return toast('先放至少一张照片或一段视频');if(p.media.some(m=>!m._t))return toast('素材还在读取，等一下');
