@@ -1,0 +1,55 @@
+# 拍好就剪 — project notes for Claude Code
+
+Owner: Ken Voon (GitHub `KenVoon3666`). Talks to Claude mostly in Chinese; reply in the language he writes in.
+
+## What it is
+A phone web app (PWA) that turns photos and video clips into a finished short video:
+upload → (optional AI) analysis and story → storyboard review → in-browser render → download / share.
+Two modes: **做生意** (shop promos: car, fashion, food, beauty, home, fitness, pet, other) and **生活分享** (travel, food, daily, party, family, hobbies).
+Target users include elderly people, so every flow must stay step-by-step, big buttons, plain words.
+
+Live site: https://kenvoon3666.github.io/paihaojiujian/ (GitHub Pages from the repo root, branch `main`).
+Ken installs it on his Android phone from Chrome ("Add to Home screen"). Pushing to `main` updates his phone after he fully closes and reopens the app.
+
+## First-time setup of this folder (do once)
+This folder was copied from the cloud session and is **not yet a git repo**. Connect it to GitHub without losing anything:
+```
+git init -b main
+git remote add origin https://github.com/KenVoon3666/paihaojiujian.git
+git fetch origin
+git reset --soft origin/main     # keeps these files, adopts GitHub history
+git add -A && git commit -m "Add project notes, tests and docs"
+git push -u origin main
+```
+`extras/` and `dev/tests/output/` are git-ignored (big files, backups).
+
+## Files
+- `index.html` — the whole app (HTML + CSS + JS, ~1200 lines). All code is inside one `<script>{ ... }</script>` block.
+- `sw.js` — service worker, network-first, cache `phj-v1`. `manifest.webmanifest`, `icon-*.png` — PWA install.
+- `dev/tests/` — Playwright tests (see its README). `dev/i18n/translations.json` — read-only export of the UI translation table.
+- `docs/` — selling points, roadmap.
+- `extras/` — tutorial videos, old backups, and the older Claude-artifact version (uses Claude's built-in AI instead of Gemini). Not deployed.
+
+## Architecture (index.html)
+- **No build step, no dependencies.** Plain JS, canvas 2D, Web Audio, MediaRecorder. Keep it that way unless there's a strong reason.
+- Code sits in a block scope, so `const`s aren't global. Function declarations are, via sloppy-mode hoisting. Test hooks: `__S()` returns state `S`; `__X()` returns `{STY}`.
+- **State:** `S` (view, draft, proj, work). Projects are stored in IndexedDB `phj`, store `w`, through `dbPut(clean(p))`. Settings live in localStorage: `phj-ui` (UI language), `phj-ai` (provider and keys), `phj-gmodel`, `phj-brand`, `phj-ind`.
+- **Wizard** (`#vNew`): 4 steps (`wzGo`, `wzCheck`): 1 media, 2 category (`IND`, search `findOpts`), 3 text (place/date/description, templates), 4 style (`STY` editing styles, `LOOKS` colour, `#arA` size, `#slA` subtitle language, more settings `ROWS`).
+- **Analysis** (`prep` → `anImg` / `anVid`; `analyzeSet`): dHash + colour signature for duplicates (`skip`, `dupOf`), Laplacian sharpness (`shp`), luma/contrast, quality `q`, `lowq` blur flag. Video: picks the busiest 3 s window (`ss`).
+- **Plan:** `makePlan` (AI, prompt = `ctx` + `mediaList` + `rules` + `rulesStory` + `rulesL2` + `FMT`) → `fixPlan` → `postPlan`. Without AI: `fallbackPlan` (chronological, hero opening, highlight at ~70 %, chapters by time gaps, trilingual sentence pools `TRI` / `POOL` / `POOLX`). Segments: `{m, role, sec, ss, narration, subtitle, subtitle2, keywords, vid}`.
+- **Storyboard:** `build(p, first)` stops after the plan when `set.board` is on and opens `openRes` in board mode (no video yet). The `#applyB` dock says "看起来可以，生成视频". `apply()` → `build(p, false)` renders.
+- **Render** (`render`): sizes `ARS` (9:16, 16:9, 1:1), `W` and `H` set per render. `RS` render scale: 4K tries `RS=2` and benchmarks, falling back to 1080p (`down4k`), or to 720p on slow devices. `bake()` pre-grades photos (GRADE filter + SVG sharpen `#shp1` / `#shp2`), LRU of 4. `frame(t)` draws media, transitions (`STY[..].tr`: fade, dip, slide, zoom, wipe, flash, cut), fx, subtitles (bilingual second line), title, watermark, end card. `timeline()` applies style pace and beat quantisation.
+- **Audio:** procedural music `music()` with styles `MST` (light, hype, warm, romance, edm, epic, lofi, tropical, chinese), `previewMusic()`. User songs get beat detection (`analyzeSong`). Recorded voice per segment, with ducking. Master compressor; music ducks under original video sound.
+- **AI providers:** Gemini by default (`gemPick` lists the models the key can use, with timeouts via `tmo`). Also OpenAI-compatible, Claude, Doubao. All calls go from the phone with the user's own key. There is no backend, by Ken's choice. Never put a key in the code.
+- **i18n:** `UI_DICT` (Chinese string → [en, ms]) and `UI_PAT` regex rules. A MutationObserver translates the DOM when `phj-ui` is en or ms. Mark user content `data-notr`. **Every new Chinese UI string needs a dict entry**, or it shows in Chinese. Check with `dev/tests/ui_translation.py`. The app name 拍好就剪 is never translated.
+
+## Rules Ken has set
+- AI is optional; the app must make a good video without it.
+- Users bring their own AI (Gemini first, simplest path). No shared account or backend.
+- Elderly-friendly: numbered steps, the next step only when the current one is done, plain words.
+- Whole UI in 中文 / English / Bahasa Melayu; bilingual subtitles (中+英, 英+马, 中+马).
+- Don't rename the app.
+
+## Testing
+Test every change with the Playwright scripts before pushing (see `dev/tests/README.md`). Headless Chromium renders in real time, so a video test takes 15–30 s. A slow machine drops to 720p; that's expected.
+Known limitations: browser TTS can't be recorded into the file; true AI upscaling isn't feasible on-device; 4K depends on the phone.

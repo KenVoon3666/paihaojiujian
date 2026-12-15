@@ -1,0 +1,7 @@
+extras/
+dev/tests/output/
+__pycache__/
+.DS_Store
+.claude-started
+打开 Claude Code.app/
+开始 Claude Code.command

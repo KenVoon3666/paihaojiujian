@@ -1,0 +1,9 @@
+这是我的 app「拍好就剪」的项目文件夹。请先读 CLAUDE.md、README.md 和 docs/roadmap.md，了解整个项目。
+
+然后帮我做这几件事：
+1. 按 CLAUDE.md 的「First-time setup」把这个文件夹接上我的 GitHub repo（KenVoon3666/paihaojiujian）。保留文件夹里现在的所有文件，不要覆盖或删除 GitHub 上的东西。如果需要我登录 GitHub，告诉我一步一步怎么做。
+2. 把新的项目说明、dev/ 和 docs/ commit 并 push 上去。extras/ 和 .claude-started 不要上传。
+3. 帮我在这台 Mac 上装好测试需要的东西（Python、Playwright、Chromium），然后跑 dev/tests/ui_translation.py 和 dev/tests/e2e.py zh travel 916 zh+en，确认一切正常。
+4. 做完后用中文简单告诉我结果，以及以后我要怎么请你改 app。
+
+以后每次改 app：先改，再跑相关测试，测试通过才 push，push 后提醒我手机要完全关掉 app 再打开才会更新。请用中文跟我沟通。
