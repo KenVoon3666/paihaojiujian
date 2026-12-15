@@ -868,7 +868,7 @@ pv.addEventListener('timeupdate',()=>{const p=S.proj;if(!p||!p.set.voice||!tts||
 
 /* ---------- brand ---------- */
 function openBrand(){S.bdraft={...brand};$('#bName').value=brand.name;$('#bPhone').value=brand.phone;$('#bAddr').value=brand.addr;rAIState();$('#bHandle').value=brand.handle||'';rBrand();$('#brandOv').classList.remove('hide')}
-function detectProv(k){if(/^AIza[\w-]{20,}$/.test(k))return 'gemini';if(/^sk-ant-/.test(k))return 'claude';if(/^sk-[\w-]{20,}$/.test(k))return 'openai';return ''}
+function detectProv(k){if(/^sk-ant-/.test(k))return 'claude';if(/^sk-[\w-]{20,}$/.test(k))return 'openai';if(/^[\w.\-]{20,}$/.test(k))return 'gemini';return ''}
 function openAI(){S.aiD=JSON.parse(JSON.stringify(AI));rAI();rAIState();$('#aiAdv').open=false;$('#aiOv').classList.remove('hide')}
 function rAIState(){const on=!!sample,t=on?'已接上：'+PROV[AI.prov].n:'还没接上 AI';const a=document.getElementById('aiStatus');if(a)a.textContent=on?t+'。想换别家，在下面重新贴一次钥匙就行。':'按两步就好，大约 1 分钟。';const s2=document.getElementById('aiState');if(s2)s2.textContent=on?t+'（按这里更换）':'接上 AI（两步完成）'}
 function grabAI(){const c=S.aiD,p=c.prov;c.keys[p]=$('#gKey').value.trim();c.model[p]=$('#aiModel').value.trim();if(p==='doubao'||p==='other')c.base[p]=$('#aiBase').value.trim()}
@@ -949,7 +949,7 @@ case 'aiOpen':openAI();break;
 case 'aiClose':$('#aiOv').classList.add('hide');rAIState();break;
 case 'aiPaste':{let k='';try{k=(await navigator.clipboard.readText()||'').trim()}catch(err){}
 if(!k){$('#aiAdv').open=true;$('#gKey').focus();toast('贴不进来。请在下面的格子里长按，选「贴上」，再按「测试并保存」');break}
-k=k.split(/\s+/)[0];const pv=detectProv(k);if(!pv){toast('这看起来不像 AI 钥匙，请回去 AI Studio 再按一次复制');break}
+k=k.replace(/^["'“”]+|["'“”]+$/g,'').split(/\s+/).find(x=>x.length>=20)||k.split(/\s+/)[0];const pv=detectProv(k);if(!pv){toast('这看起来不像 AI 钥匙，请回去 AI Studio 再按一次复制');break}
 S.aiD.prov=pv;S.aiD.keys[pv]=k;rAI();b.textContent='连接中…';b.disabled=true;
 try{const ai=buildAI(S.aiD);const t=await ai('只回一个字：好');setAI(S.aiD);LS.set('phj-gmodel',pv==='gemini'?LS.get('phj-gmodel')||'':'');rAIState();toast('接上 '+PROV[pv].n+' 了，可以开始做视频');setTimeout(()=>$('#aiOv').classList.add('hide'),900)}
 catch(err){toast((err&&err.message)||'连接失败');$('#aiAdv').open=true}
