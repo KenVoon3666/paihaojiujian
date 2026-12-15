@@ -19,6 +19,10 @@ Run from anywhere; each script finds the app at `../../index.html` and writes sc
 | `ui_translation.py` | No leftover Chinese in the English UI (allowed: 拍好就剪, 中文, 中+EN, 中+BM) | — |
 | `wide_layout.py` | Desktop width, no horizontal scroll | — |
 | `clip_analysis.py` | Video clip start picks the moving part (expects `ss` ≈ 4) | — |
+| `mixed_ratio.py` | Mixed shapes in one project, really rendered and decoded: 9:16+16:9, square, photos+videos, rotation metadata, mixed resolutions, all 5 fit modes, 8 videos at once, broken file, file gone at generate, full storage, ratio badge and warning. Checks size, not black, right way up, video moving. **Exits 1 on failure.** | optional case name filter, e.g. `rotation` |
+| `make_mixed_media.py` | Makes the test files for `mixed_ratio.py` in `media/mixed/` (already there; rerun only if lost) | — |
 
 `media/` has the test set: `a2_dup.jpg` is a near-duplicate of `a1.jpg`, `c_blur.jpg` is blurred, and `v1.webm` has movement between 3 and 6 s.
+`media/mixed/` has clips and photos of every shape, each with a red bar on top and a blue bar on the left so a test can see which way up they were drawn. `v_rot90.mp4` is stored landscape with a 90° rotation flag, `p_exif6.jpg` uses EXIF rotation, `broken.mp4` is random bytes.
+
 Quick full check: `./run_all.sh`

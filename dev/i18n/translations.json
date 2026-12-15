@@ -1,6 +1,170 @@
 {
  "note": "Read-only export. The real table lives in index.html (UI_DICT / UI_PAT). Edit there.",
  "dict": {
+  "这个文件是空的，打不开。": [
+   "This file is empty and can't be opened.",
+   "Fail ini kosong dan tidak boleh dibuka."
+  ],
+  "读不到这个文件。可能已经从手机删掉或移动了，请重新选一次。": [
+   "Can't read this file. It may have been deleted or moved on your phone. Please choose it again.",
+   "Fail ini tidak dapat dibaca. Mungkin sudah dipadam atau dipindahkan. Sila pilih sekali lagi."
+  ],
+  "生成时读不到这个文件了。可能已经从手机删掉或移动了，请重新选一次。": [
+   "This file couldn't be read while making the video. It may have been deleted or moved. Please choose it again.",
+   "Fail ini tidak dapat dibaca semasa membuat video. Mungkin sudah dipadam atau dipindahkan. Sila pilih sekali lagi."
+  ],
+  "这是 HEIC 格式的照片，这部手机的浏览器打不开。请在相机设定里改成 JPEG，或先转成 JPG 再选。": [
+   "This is a HEIC photo, which this phone's browser can't open. Set your camera to JPEG, or convert it to JPG first.",
+   "Ini foto HEIC yang tidak boleh dibuka oleh pelayar telefon ini. Tukar tetapan kamera ke JPEG, atau tukar ke JPG dahulu."
+  ],
+  "这张照片打不开，文件可能坏了。请换一张。": [
+   "This photo can't be opened; the file may be damaged. Please choose another.",
+   "Foto ini tidak boleh dibuka; fail mungkin rosak. Sila pilih yang lain."
+  ],
+  "这段视频是 HEVC（H.265）格式，这部手机的浏览器播不了。请在相机设定里选「兼容 / H.264」再拍，或换一段视频。": [
+   "This video is HEVC (H.265), which this phone's browser can't play. Set your camera to \"Most compatible / H.264\", or choose another video.",
+   "Video ini dalam format HEVC (H.265) yang tidak boleh dimainkan oleh pelayar telefon ini. Tukar tetapan kamera ke \"Serasi / H.264\", atau pilih video lain."
+  ],
+  "这部手机的浏览器播不了这段视频的格式。请换一段视频。": [
+   "This phone's browser can't play this video format. Please choose another video.",
+   "Pelayar telefon ini tidak boleh memainkan format video ini. Sila pilih video lain."
+  ],
+  "这段视频打不开，文件可能坏了或没有拍完。请换一段。": [
+   "This video can't be opened; the file may be damaged or incomplete. Please choose another.",
+   "Video ini tidak boleh dibuka; fail mungkin rosak atau tidak lengkap. Sila pilih yang lain."
+  ],
+  "这个文件只有声音，没有画面。": [
+   "This file has sound only, no picture.",
+   "Fail ini hanya ada bunyi, tiada gambar."
+  ],
+  "读不到这段视频有多长，文件可能坏了。请换一段。": [
+   "Can't tell how long this video is; the file may be damaged. Please choose another.",
+   "Panjang video ini tidak dapat dibaca; fail mungkin rosak. Sila pilih yang lain."
+  ],
+  "这段视频太短了（不到 1 秒）。": [
+   "This video is too short (under 1 second).",
+   "Video ini terlalu pendek (kurang 1 saat)."
+  ],
+  "这个文件读了很久都没读好，可能太大或坏了。请换一个，或先剪短一点。": [
+   "This file took too long to read; it may be too big or damaged. Choose another, or trim it first.",
+   "Fail ini terlalu lama dibaca; mungkin terlalu besar atau rosak. Pilih yang lain, atau pendekkan dahulu."
+  ],
+  "这不是照片或视频文件。": [
+   "This isn't a photo or video file.",
+   "Ini bukan fail foto atau video."
+  ],
+  "已改成 9:16 竖屏：所有画面会按新尺寸重新排，原本的照片和视频不会被改动。": [
+   "Changed to 9:16 portrait: every scene will be re-fitted to the new size. Your original photos and videos are not changed.",
+   "Ditukar ke 9:16 menegak: semua babak akan disusun semula ikut saiz baharu. Foto dan video asal tidak diubah."
+  ],
+  "已改成 16:9 横屏：所有画面会按新尺寸重新排，原本的照片和视频不会被改动。": [
+   "Changed to 16:9 landscape: every scene will be re-fitted to the new size. Your original photos and videos are not changed.",
+   "Ditukar ke 16:9 melintang: semua babak akan disusun semula ikut saiz baharu. Foto dan video asal tidak diubah."
+  ],
+  "已改成 1:1 方形：所有画面会按新尺寸重新排，原本的照片和视频不会被改动。": [
+   "Changed to 1:1 square: every scene will be re-fitted to the new size. Your original photos and videos are not changed.",
+   "Ditukar ke 1:1 segi empat: semua babak akan disusun semula ikut saiz baharu. Foto dan video asal tidak diubah."
+  ],
+  "有素材用不了": [
+   "Some items can't be used",
+   "Ada bahan yang tidak boleh digunakan"
+  ],
+  "下面的文件有问题，所以先停下来了（不会一直转圈）。": [
+   "There's a problem with the files below, so we stopped here instead of spinning forever.",
+   "Ada masalah dengan fail di bawah, jadi kami berhenti di sini (tidak akan berpusing tanpa henti)."
+  ],
+  "移除它们，继续生成": [
+   "Remove them and continue",
+   "Buang dan teruskan"
+  ],
+  "回去换掉它": [
+   "Go back and replace it",
+   "Kembali dan tukar"
+  ],
+  "回去看看": [
+   "Go back and check",
+   "Kembali dan semak"
+  ],
+  "这些文件用不了：": [
+   "These files can't be used:",
+   "Fail ini tidak boleh digunakan:"
+  ],
+  "换一个": [
+   "Replace",
+   "Tukar"
+  ],
+  "全部移除": [
+   "Remove all",
+   "Buang semua"
+  ],
+  "有问题": [
+   "Problem",
+   "Bermasalah"
+  ],
+  "先处理上面有问题的文件": [
+   "Fix the files with problems first",
+   "Selesaikan fail bermasalah dahulu"
+  ],
+  "先处理有问题的文件": [
+   "Fix the files with problems first",
+   "Selesaikan fail bermasalah dahulu"
+  ],
+  "有文件用不了，请看下面的说明": [
+   "Some files can't be used — see the notes below",
+   "Ada fail yang tidak boleh digunakan — lihat nota di bawah"
+  ],
+  "这个文件也用不了，请看说明": [
+   "This file can't be used either — see the note",
+   "Fail ini juga tidak boleh digunakan — lihat nota"
+  ],
+  "没有能用的素材了，请重新选": [
+   "No usable items left — please choose again",
+   "Tiada bahan yang boleh digunakan — sila pilih semula"
+  ],
+  "正在检查素材": [
+   "Checking your photos and videos",
+   "Menyemak foto dan video"
+  ],
+  "正在准备素材…": [
+   "Preparing your photos and videos…",
+   "Menyediakan foto dan video…"
+  ],
+  "手机储存空间快满了，作品可能存不进来。做好后请马上下载。": [
+   "Phone storage is almost full, so this project may not be saved. Download the video as soon as it's ready.",
+   "Storan telefon hampir penuh, jadi projek ini mungkin tidak disimpan. Muat turun video sebaik sahaja siap."
+  ],
+  "手机储存空间不够，这个作品存不进浏览器。还是可以继续做，做好后请马上下载。": [
+   "Not enough phone storage to save this project in the browser. You can still continue — download the video as soon as it's ready.",
+   "Storan telefon tidak cukup untuk simpan projek ini dalam pelayar. Anda masih boleh teruskan — muat turun video sebaik sahaja siap."
+  ],
+  "部分视频读不好，用了封面画面代替：": [
+   "Some videos didn't play smoothly, so a still frame was used instead: ",
+   "Sesetengah video tidak lancar, jadi gambar pegun digunakan: "
+  ],
+  "这部手机这次没录到画面。请再试一次；如果一直这样，请把清晰度改成 1080p。": [
+   "This phone didn't record any picture this time. Please try again; if it keeps happening, set quality to 1080p.",
+   "Telefon ini tidak merakam gambar kali ini. Sila cuba lagi; jika berulang, tukar kualiti ke 1080p."
+  ],
+  "比例不一样的照片和视频怎么放": [
+   "Photos and videos with a different shape",
+   "Foto dan video yang bentuknya berbeza"
+  ],
+  "智能：差不多的就填满，差很多的整张放中间、后面用模糊底。裁切填满：全部放大填满，边会被裁掉。模糊底：整张放中间，空的地方用模糊画面补。完整显示：整张放中间，空的地方是黑色。白边相框：像拍立得，一张张叠上去。": [
+   "Smart: close shapes fill the frame; very different ones sit in the middle on a blurred background. Crop to fill: everything fills the frame (edges are cut). Blurred background: the whole picture in the middle, gaps filled with a blur. Show whole: the whole picture in the middle, gaps are black. Photo frame: like Polaroids stacked one by one.",
+   "Pintar: bentuk hampir sama memenuhi skrin; yang jauh berbeza diletak di tengah dengan latar kabur. Potong penuh: semua memenuhi skrin (tepi dipotong). Latar kabur: seluruh gambar di tengah, ruang kosong diisi kabur. Tunjuk penuh: seluruh gambar di tengah, ruang kosong hitam. Bingkai foto: seperti Polaroid disusun satu demi satu."
+  ],
+  "智能": [
+   "Smart",
+   "Pintar"
+  ],
+  "裁切填满": [
+   "Crop to fill",
+   "Potong penuh"
+  ],
+  "完整显示": [
+   "Show whole",
+   "Tunjuk penuh"
+  ],
   "电影纪录": [
    "Cinematic documentary",
    "Dokumentari sinematik"
