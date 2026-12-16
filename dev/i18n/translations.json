@@ -2800,6 +2800,162 @@
   "知道了": [
    "Got it",
    "Faham"
+  ],
+  "🎵 音乐库": [
+   "🎵 Music library",
+   "🎵 Pustaka muzik"
+  ],
+  "这里每一首都是这个 app 自己作曲的原创音乐（用合成乐器演奏，不是录音），可以放心用在社交媒体和商业视频。": [
+   "Every track here is original music composed by this app (played on synthesised instruments, not recordings). Safe to use on social media and in business videos.",
+   "Setiap lagu di sini ialah muzik asli gubahan app ini (dimainkan dengan alat muzik sintesis, bukan rakaman). Selamat digunakan di media sosial dan video perniagaan."
+  ],
+  "✨ 推荐给你": [
+   "✨ Picked for you",
+   "✨ Pilihan untuk anda"
+  ],
+  "自动帮我挑": [
+   "Choose for me",
+   "Pilihkan untuk saya"
+  ],
+  "按你的风格、照片内容和长度选最合适的一首": [
+   "Picks the best track for your style, photos and length",
+   "Pilih lagu terbaik ikut gaya, foto dan panjang video"
+  ],
+  "📂 按类别找": [
+   "📂 Browse by category",
+   "📂 Ikut kategori"
+  ],
+  "🎧 用我自己的音乐": [
+   "🎧 Use my own music",
+   "🎧 Guna muzik sendiri"
+  ],
+  "从手机选一首": [
+   "Choose a song from your phone",
+   "Pilih lagu dari telefon"
+  ],
+  "请只用你有权使用的音乐；放上社媒的歌可能会被认出有版权而静音。": [
+   "Only use music you have the right to use. Social media may detect copyrighted songs and mute your video.",
+   "Guna muzik yang anda berhak guna sahaja. Media sosial mungkin mengesan lagu berhak cipta dan membisukan video."
+  ],
+  "没有符合的音乐，换个条件试试。": [
+   "No tracks match. Try another filter.",
+   "Tiada lagu yang sepadan. Cuba penapis lain."
+  ],
+  "正在打开音乐库…": [
+   "Opening the music library…",
+   "Membuka pustaka muzik…"
+  ],
+  "音乐库打不开，请检查网络后再试。": [
+   "Couldn't open the music library. Check your connection and try again.",
+   "Pustaka muzik tidak dapat dibuka. Semak sambungan dan cuba lagi."
+  ],
+  "🎵 换一首": [
+   "🎵 Change music",
+   "🎵 Tukar muzik"
+  ],
+  "🎵 选音乐": [
+   "🎵 Choose music",
+   "🎵 Pilih muzik"
+  ],
+  "约": [
+   "about",
+   "kira-kira"
+  ],
+  "首": [
+   "tracks",
+   "lagu"
+  ],
+  "全部": [
+   "All",
+   "Semua"
+  ],
+  "任何速度": [
+   "Any tempo",
+   "Semua tempo"
+  ],
+  "自动选的": [
+   "Chosen automatically",
+   "Dipilih automatik"
+  ],
+  "你选的": [
+   "Your choice",
+   "Pilihan anda"
+  ],
+  "会配合视频长度": [
+   "fits the video length",
+   "ikut panjang video"
+  ],
+  "试听失败，请再按一次": [
+   "Couldn't play the preview. Tap again.",
+   "Pratonton gagal. Tekan sekali lagi."
+  ],
+  "正在作曲…": [
+   "Composing the music…",
+   "Menggubah muzik…"
+  ],
+  "试听": [
+   "Preview",
+   "Dengar"
+  ],
+  "暂停": [
+   "Pause",
+   "Jeda"
+  ],
+  "日本 / 樱花": [
+   "Japan / sakura",
+   "Jepun / sakura"
+  ],
+  "雪景": [
+   "snow",
+   "salji"
+  ],
+  "海边": [
+   "the beach",
+   "pantai"
+  ],
+  "家人": [
+   "family",
+   "keluarga"
+  ],
+  "派对": [
+   "a party",
+   "parti"
+  ],
+  "节庆": [
+   "a festival",
+   "perayaan"
+  ],
+  "大自然": [
+   "nature",
+   "alam semula jadi"
+  ],
+  "城市": [
+   "the city",
+   "bandar"
+  ],
+  "运动": [
+   "sport",
+   "sukan"
+  ],
+  "乡村": [
+   "the kampung",
+   "kampung"
+  ],
+  "音乐音量": [
+   "Music volume",
+   "Kelantangan muzik"
+  ],
+  "原声音量": [
+   "Video sound",
+   "Bunyi video"
+  ],
+  "视频里有人说话时，背景音乐会自动变小；没人说话时保持原来的音量。": [
+   "When someone speaks in a video, the music gets quieter by itself. When nobody speaks, it stays at your volume.",
+   "Bila ada orang bercakap dalam video, muzik akan perlahan sendiri. Bila tiada orang bercakap, muzik kekal pada kelantangan anda."
+  ],
+  "正在听视频里有没有人说话…": [
+   "Listening for speech in your videos…",
+   "Mendengar suara percakapan dalam video…"
   ]
  },
  "patterns": [
@@ -2942,6 +3098,11 @@
    "^第 (\\d+) 张，共 (\\d+) 张$",
    "Photo $1 of $2",
    "Foto $1 daripada $2"
+  ],
+  [
+   "^我的音乐 · 约 (\\d+) BPM$",
+   "My music · about $1 BPM",
+   "Muzik saya · kira-kira $1 BPM"
   ]
  ]
 }

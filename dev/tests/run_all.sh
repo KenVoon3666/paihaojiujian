@@ -20,4 +20,6 @@ $PY creation_modes.py
 $PY stickers.py
 $PY people_protect.py
 $PY music_library.py
+[ -f media/speech/times.json ] || $PY make_speech_media.py
+$PY audio_mix.py
 echo "ALL DONE — check output/ for screenshots and videos"

@@ -168,7 +168,7 @@ def wav_env(path, rate=8000):
     zc = sum(1 for i in range(1, n) if (x[i - 1] < 0) != (x[i] < 0)) / (n / rate) if n else 0
     return env, zc, n / rate
 
-async def make_video(b, url, photos, track):
+async def make_video(b, url, photos, track, sec=4):
     pg = await b.new_page(viewport={'width': 412, 'height': 915}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.goto(url); await pg.evaluate("localStorage.setItem('phj-ui','zh');localStorage.removeItem('phj-ai');localStorage.removeItem('phj-brand')"); await pg.reload()
     await pg.wait_for_function("window.PHJMusic&&__M().L", timeout=15000)
@@ -183,9 +183,9 @@ async def make_video(b, url, photos, track):
     for _ in range(80):
         await pg.wait_for_timeout(500)
         if await pg.evaluate("__S().view==='res'"): break
-    await pg.evaluate("""()=>{const p=__S().proj;p.plan.segs=p.media.map((m,i)=>({m:i,sec:4,role:i?'dev':'open',ss:0,narration:'',subtitle:'',subtitle2:'',keywords:[]}));p.plan.title='';p.plan.endLine='';delete p.video;openRes(p)}""")
+    await pg.evaluate("""()=>{const p=__S().proj;p.plan.segs=p.media.map((m,i)=>({m:i,sec:SEC,role:i?'dev':'open',ss:0,narration:'',subtitle:'',subtitle2:'',keywords:[]}));p.plan.title='';p.plan.endLine='';delete p.video;openRes(p)}""".replace('SEC', str(sec)))
     await pg.wait_for_timeout(300); await pg.click('#applyB')
-    for _ in range(400):
+    for _ in range(800):
         await pg.wait_for_timeout(500)
         st = await pg.evaluate("({v:!!(__S().proj&&__S().proj.video),busy:!document.querySelector('#busy').classList.contains('hide')})")
         if st['v'] and not st['busy']: break
@@ -230,16 +230,68 @@ async def part_c(b, url):
         offs = [abs(c / info['beat'] - round(c / info['beat'])) for c in info['cuts']]
         check(max(offs) < .02, f'{track}: scene cuts land on the beat of this track (worst {max(offs):.3f} beat)')
         res[track] = zc
+
+    # longer video (3 photos x 10 s = 30 s; one scene is at most 10 s), music keeps going (no gaps, no sudden stop), ends with a fade
+    info, f, errs = await make_video(b, url, photos, 'cine_horizon', sec=10)
+    env, zc, dur = wav_env(f)
+    sec = [sum(env[i:i + 50]) / 50 for i in range(0, len(env) - 50, 50)]
+    body = sum(sec[2:-3]) / max(1, len(sec[2:-3]))
+    print(f'  long video: {dur:.1f} s audio, 1-s levels {[round(x, 2) for x in sec]}')
+    check(info['total'] >= 28 and abs(dur - info['total']) < 1.2, f'long video: audio covers the whole video ({dur:.1f} vs {info["total"]:.1f} s)')
+    check(min(sec[2:-3]) > body * .3, f'long video: no gaps or drop-outs in the music (quietest second {min(sec[2:-3]):.3f}, average {body:.3f})')
+    check(sum(env[-6:-1]) / 5 < body * .4, 'long video: ends with a fade-out')
+    check(not errs, f'long video: no page errors {errs[:2]}')
     check(abs(res['pn_letter'] - res['el_neon']) / max(res.values()) > .15, f'piano and electronic videos sound different (brightness {res["pn_letter"]:.0f} vs {res["el_neon"]:.0f} zero-crossings/s)')
+
+async def part_d(b, url):
+    print('Part D: AI picks the music (faked AI replies)')
+    pg0 = await b.new_page(); await pg0.goto(url); photos = await pg0.evaluate(PH); await pg0.close()
+    for picked in [None, 'pn_rain']:
+        pg = await b.new_page(viewport={'width': 412, 'height': 915}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        prompts = []
+        plan = {"title": "", "segs": [{"m": i, "role": "dev", "sec": 3, "narration": "", "subtitle": "", "keywords": []} for i in range(3)],
+                "music": ["tr_sakura", "no_such_track", "am_mist"], "musicWhy": "樱花和安静的画面配柔和的东方旋律"}
+        async def gh(route):
+            if ':generateContent' in route.request.url: prompts.append(route.request.post_data or '')
+            await route.fulfill(status=200, body=json.dumps({"candidates": [{"content": {"parts": [{"text": json.dumps(plan, ensure_ascii=False)}]}}]}))
+        await pg.route('https://generativelanguage.googleapis.com/**', gh)
+        await pg.goto(url)
+        await pg.evaluate("localStorage.setItem('phj-ai',JSON.stringify({prov:'gemini',keys:{gemini:'AQ.testkey_abcdefghijklmnopqrstuvwxyz'},model:{},base:{}}));localStorage.setItem('phj-gmodel','gemini-3.5-flash');localStorage.setItem('phj-ui','zh')")
+        await pg.reload(); await pg.wait_for_function("window.PHJMusic&&__M().L", timeout=15000)
+        await pg.evaluate('newDraft()')
+        await pg.set_input_files('#fAll', [{'name': f'p{i}.jpg', 'mimeType': 'image/jpeg', 'buffer': base64.b64decode(x)} for i, x in enumerate(photos)])
+        for _ in range(60):
+            await pg.wait_for_timeout(400)
+            if await pg.evaluate("__S().draft.media.length>=3&&__S().draft.media.every(m=>m._t||m.err)"): break
+        pk = f"s.mstyle='{picked}';s.mpick=1;" if picked else "s.mstyle='auto';s.mpick=0;"
+        setup = f"(()=>{{const d=__S().draft;d.cmode='ai';d.mode='life';d.ind='scenery';d.desc='日本赏樱';const s=d.set;applySty(s,'travel');s.music=true;{pk}}})()"
+        await pg.evaluate(setup); await pg.evaluate("wzGo('fin')"); await pg.wait_for_timeout(200); await pg.evaluate(setup)
+        await pg.click('#wzNext')
+        for _ in range(80):
+            await pg.wait_for_timeout(500)
+            if await pg.evaluate("__S().view==='res'"): break
+        t = ' '.join(x.get('text', '') for c in json.loads(prompts[0]).get('contents', []) for x in c.get('parts', []) if 'text' in x) if prompts else ''
+        st = await pg.evaluate("(()=>{const p=__S().proj;const t=trackOf({...p,set:__S().work.set});return {music:p.plan.music,why:p.plan.musicWhy,track:t&&t.id,row:(document.querySelector('#setB .msel')||{}).innerText||''}})()")
+        if not picked:
+            check('背景音乐' in t and 'tr_sakura' in t and 'el_neon' in t, 'auto music: the AI gets the list of library tracks with the request')
+            check(st['music'] == ['tr_sakura', 'am_mist'], f'AI picks kept, unknown ids dropped ({st["music"]})')
+            check(st['track'] == 'tr_sakura', f'the video uses the AI\'s first pick ({st["track"]})')
+            check('AI' in st['row'] and '樱花' in st['row'], f'the music row shows the AI\'s reason: {st["row"][:90]!r}')
+        else:
+            check(prompts and 'tr_sakura' not in t, 'a track the user picked: the AI is not asked to choose music')
+            check(st['track'] == 'pn_rain', f'the user\'s own pick is kept ({st["track"]})')
+        check(not errs, f'no page errors {errs[:2]}')
+        await pg.close()
 
 async def main():
     srv, url = serve()
     async with async_playwright() as p:
         b = await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
-        only = sys.argv[1:] or ['a', 'b', 'c']
+        only = sys.argv[1:] or ['a', 'b', 'c', 'd']
         if 'a' in only: await part_a(b, url)
         if 'b' in only: await part_b(b, url)
         if 'c' in only: await part_c(b, url)
+        if 'd' in only: await part_d(b, url)
         await b.close()
     srv.shutdown()
     print('\nFAILED:' if FAILS else '\nALL PASSED', len(FAILS))

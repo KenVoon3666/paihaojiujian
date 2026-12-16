@@ -504,27 +504,30 @@ function speech(buf) {
   const n = Math.floor(chs[0].length / step), x = new Float32Array(n);
   for (let i = 0; i < n; i++) { let v = 0; for (const ch of chs) for (let k = 0; k < step; k++) v += ch[i * step + k] || 0; x[i] = v / (chs.length * step); }
   const W = 512, H = 256, fr = [], re = new Float32Array(W), im = new Float32Array(W);
-  const bin = f => Math.round(f / fs * W);
+  const bin = f => Math.round(f / fs * W), k0 = bin(300), k1 = bin(3400); let m1 = null, m2 = null;
   for (let s = 0; s + W <= n; s += H) {
     for (let i = 0; i < W; i++) { const w = .5 - .5 * Math.cos(2 * Math.PI * i / W); re[i] = x[s + i] * w; im[i] = 0; }
-    fft(re, im); let tot = 1e-12, sp = 1e-12, lg = 0, ar = 0, cnt = 0;
-    for (let k = 1; k < W / 2; k++) { const p = re[k] * re[k] + im[k] * im[k]; tot += p; if (k >= bin(300) && k <= bin(3400)) { sp += p; lg += Math.log(p + 1e-12); ar += p; cnt++; } }
+    fft(re, im); let tot = 1e-12, sp = 1e-12, lg = 0, ar = 0, cnt = 0; const mg = new Float32Array(k1 - k0 + 1);
+    for (let k = 1; k < W / 2; k++) { const p = re[k] * re[k] + im[k] * im[k]; tot += p; if (k >= k0 && k <= k1) { sp += p; lg += Math.log(p + 1e-12); ar += p; cnt++; mg[k - k0] = Math.sqrt(p); } }
     const flat = Math.exp(lg / cnt) / (ar / cnt + 1e-12);
-    fr.push({ t: (s + W / 2) / fs, db: 10 * Math.log10(tot / W), ratio: sp / tot, flat });
+    let sim = 1; if (m2) { let a = 0, b = 0, c = 0; for (let k = 0; k < mg.length; k++) { a += mg[k] * m2[k]; b += mg[k] * mg[k]; c += m2[k] * m2[k]; } sim = a / Math.sqrt(b * c + 1e-20); }
+    m2 = m1; m1 = mg;
+    fr.push({ t: (s + W / 2) / fs, db: 10 * Math.log10(tot / W), ratio: sp / tot, flat, sim });
   }
   if (!fr.length) return [];
   const sorted = fr.map(f => f.db).sort((a, b) => a - b), floor = sorted[Math.floor(sorted.length * .15)];
   const cand = fr.map(f => f.db > floor + 9 && f.ratio > .5 && f.flat < .42 && f.db > -62);
   // speech rises and falls with syllables: needs level movement within ~0.5 s windows
-  const hop = H / fs, win = Math.max(3, Math.round(.5 / hop)), on = new Array(fr.length).fill(false);
+  const hop = H / fs, win = Math.max(3, Math.round(.5 / hop)), sw = Math.max(2, Math.round(.3 / hop)), on = new Array(fr.length).fill(false);
   for (let i = 0; i < fr.length; i++) {
-    const a = Math.max(0, i - win), b = Math.min(fr.length, i + win); let c = 0, m = 0, m2 = 0;
-    for (let j = a; j < b; j++) { c += cand[j] ? 1 : 0; m += fr[j].db; m2 += fr[j].db * fr[j].db; }
-    const k = b - a, sd = Math.sqrt(Math.max(0, m2 / k - (m / k) * (m / k)));
-    on[i] = cand[i] && c / k > .35 && sd > 3.5;
+    const a = Math.max(0, i - win), b = Math.min(fr.length, i + win); let c = 0, m = 0, q2 = 0, ch = 0;
+    for (let j = a; j < b; j++) { c += cand[j] ? 1 : 0; m += fr[j].db; q2 += fr[j].db * fr[j].db; }
+    const a2 = Math.max(0, i - sw), b2 = Math.min(fr.length, i + sw + 1); for (let j = a2; j < b2; j++) ch += fr[j].sim < .8 ? 1 : 0;
+    const k = b - a, sd = Math.sqrt(Math.max(0, q2 / k - (m / k) * (m / k)));
+    on[i] = cand[i] && c / k > .35 && sd > 3.5 && ch / (b2 - a2) > .5;
   }
   const out = []; let st = -1;
-  for (let i = 0; i <= on.length; i++) { const v = i < on.length && on[i]; if (v && st < 0) st = i; if (!v && st >= 0) { out.push([fr[st].t - .1, fr[i - 1].t + .35]); st = -1; } }
+  for (let i = 0; i <= on.length; i++) { const v = i < on.length && on[i]; if (v && st < 0) st = i; if (!v && st >= 0) { out.push([Math.max(0, fr[st].t - .1), fr[i - 1].t + .35]); st = -1; } }
   const merged = []; for (const s of out) { const p = merged[merged.length - 1]; if (p && s[0] - p[1] < .35) p[1] = s[1]; else merged.push(s); }
   return merged.filter(s => s[1] - s[0] >= .35);
 }
