@@ -44,9 +44,18 @@ git push -u origin main
 - **People protection:** `findPeople()` runs on the 640 px picture when a file is added: the browser `FaceDetector` if there is one, else `skinBoxes()` (skin-colour patches; errs on the safe side). With AI, `detectPeople()` in `build()` asks for face + person boxes (and plates when blurring), one call per 6 pictures; it replaces the old blur-only pass. Saved as `m.ppl = {s, b:[{x,y,w,h,t}]}`. In `render`, `protOf()` turns faces into head + shoulders areas. `safeCover()` keeps them inside the crop window by shrinking zoom and pan; if they cannot fit, `fitDraw()` shows the whole picture (blurred or black background). `curFR` holds the current scene's face rectangles; `subtitle()`, `title()` (`ttY`) and `mark()` move away from them.
 - **Creation modes (`p.cmode`, saved with the project):** `'ai'` (default) or `'self'`. `FLOW` lists the wizard steps per mode:
   - ai: mode, media, kind, words, fin
-  - self: mode, media, kind, style, words, fin
+  - self: mode, media, kind, style, words, deco, fin
 
   Sections use `data-st="<key>"`. `wzGo()` takes a step key or a 1-based index into the current flow; `wzKey()` returns the current key. AI mode turns `set.board` off (no storyboard). Both modes use the same engines. Old drafts with no `cmode` open as `'self'`. The confirm step (`fin`) holds ratio, music (`setsHTML(set, ['music'])`), subtitle language and the remaining settings.
+- **Stickers and personal captions (`m.dec = {st:[{e,x,y,s,r}], cap}`, saved per media item):**
+  - x and y are the sticker centre as a fraction of the photo; s is the size as a fraction of the photo's shorter side; r is the angle in radians.
+  - `stkCanvas(e)` draws a sticker once (emoji, or a comic starburst for text) and is shared by the editor and the renderer.
+  - In `render()`, `decoDraw()` runs inside each media draw (`safeCover` / `fitDraw` / legacy / `cardDraw`). It uses the photo's own coordinates, so decorations move with zoom, pan, transitions and flying cards, and never show on other scenes. `DL` is the time inside the scene (delayed 2.2 s on the title scene).
+  - Stickers are kept off faces three times: `nudge()` when dropped in the editor, the search inside `decoDraw`, and skipping when there is no room.
+  - A captioned scene hides the AI subtitle.
+  - `analyzeSet` never skips decorated photos. `postPlan` adds them back if the plan left them out.
+  - The editor (`#decoEd`) lives in the self-mode `deco` step. For AI mode (confirm page) and the result page it is moved into `#decoOv`.
+  - Help: `help('stk'|'cap'|'ar')`.
 - **Card mode (白边相框):** one card per scene. The previous card flies out during the first 0.45 s (`cardDraw(..., o)`), so photos never pile up.
 - **Render safety:** video elements open lazily (`vOpen` / `vClose`, at most the current segment ±2), so a phone never decodes many videos at once. Loading, fonts, audio decode, logo and cover all have time limits (`withT`). A video that is not ready shows its thumbnail; the names are listed afterwards (`r.miss`). `dbPut` / `dbDel` handle `onabort` and time out, so a full phone no longer hangs the 生成视频 button.
 - **Audio:** procedural music `music()` with styles `MST` (light, hype, warm, romance, edm, epic, lofi, tropical, chinese), `previewMusic()`. User songs get beat detection (`analyzeSong`). Recorded voice per segment, with ducking. Master compressor; music ducks under original video sound.

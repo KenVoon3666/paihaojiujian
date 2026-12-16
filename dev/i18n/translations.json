@@ -2588,6 +2588,218 @@
   "没接 AI，用简单方式换好语言": [
    "No AI connected, switched language the simple way",
    "AI belum disambung, tukar bahasa cara ringkas"
+  ],
+  "给照片加点心意": [
+   "Add a personal touch",
+   "Tambah sentuhan peribadi"
+  ],
+  "可以加贴纸、写几句话。不想加的话，直接按「跳过，下一步」。": [
+   "Add stickers or a few words to your photos. Don't want to? Just tap \"Skip, next\".",
+   "Tambah pelekat atau beberapa patah kata pada foto. Tak mahu? Tekan \"Langkau, seterusnya\"."
+  ],
+  "‹ 上一张": [
+   "‹ Previous",
+   "‹ Sebelum"
+  ],
+  "下一张 ›": [
+   "Next ›",
+   "Seterusnya ›"
+  ],
+  "在下面选一个贴纸，它会出现在照片上": [
+   "Pick a sticker below and it appears on the photo",
+   "Pilih pelekat di bawah, ia akan muncul pada foto"
+  ],
+  "点一下贴纸，可以移动、放大、转向": [
+   "Tap a sticker to move, resize or turn it",
+   "Ketik pelekat untuk alih, besarkan atau pusing"
+  ],
+  "用手指拖动；拉右下角的圆圈可以放大、转向": [
+   "Drag with your finger; pull the bottom-right circle to resize or turn",
+   "Seret dengan jari; tarik bulatan kanan bawah untuk besarkan atau pusing"
+  ],
+  "在下面选一个新的贴纸": [
+   "Pick a new sticker below",
+   "Pilih pelekat baharu di bawah"
+  ],
+  "➖ 小一点": [
+   "➖ Smaller",
+   "➖ Kecilkan"
+  ],
+  "➕ 大一点": [
+   "➕ Bigger",
+   "➕ Besarkan"
+  ],
+  "↻ 转一下": [
+   "↻ Turn",
+   "↻ Pusing"
+  ],
+  "🔁 换一个": [
+   "🔁 Replace",
+   "🔁 Tukar"
+  ],
+  "🗑 删除": [
+   "🗑 Delete",
+   "🗑 Padam"
+  ],
+  "选一个贴纸": [
+   "Pick a sticker",
+   "Pilih pelekat"
+  ],
+  "动物": [
+   "Animals",
+   "Haiwan"
+  ],
+  "搞笑字": [
+   "Funny words",
+   "Kata lucu"
+  ],
+  "爱心星星": [
+   "Hearts & stars",
+   "Hati & bintang"
+  ],
+  "旅行": [
+   "Travel",
+   "Melancong"
+  ],
+  "美食": [
+   "Food",
+   "Makanan"
+  ],
+  "庆祝": [
+   "Celebrate",
+   "Raikan"
+  ],
+  "想为这张照片写几句话吗？（可以不写）": [
+   "Would you like to write something about this photo? (optional)",
+   "Mahu tulis sesuatu tentang foto ini? (pilihan)"
+  ],
+  "例如：第一次带妈妈来看海": [
+   "e.g. First time bringing Mum to the sea",
+   "cth. Kali pertama bawa Mak ke laut"
+  ],
+  "一张照片最多 6 个贴纸": [
+   "Up to 6 stickers per photo",
+   "Maksimum 6 pelekat bagi setiap foto"
+  ],
+  "这张照片的空位不够，贴纸会挡到脸": [
+   "Not enough free space on this photo — the sticker would cover a face",
+   "Tiada ruang kosong pada foto ini — pelekat akan tutup muka"
+  ],
+  "贴纸不要挡到脸，帮你移开了一点": [
+   "Stickers can't cover faces, so we moved it a little",
+   "Pelekat tak boleh tutup muka, jadi kami alihkan sedikit"
+  ],
+  "这里放不下，贴纸会挡到脸，已经拿掉": [
+   "No room here without covering a face, so the sticker was removed",
+   "Tiada ruang tanpa tutup muka, jadi pelekat dibuang"
+  ],
+  "🎨 给照片加贴纸或写字（可以不加）": [
+   "🎨 Add stickers or words to photos (optional)",
+   "🎨 Tambah pelekat atau kata pada foto (pilihan)"
+  ],
+  "🎨 给照片加贴纸或写字": [
+   "🎨 Add stickers or words to photos",
+   "🎨 Tambah pelekat atau kata pada foto"
+  ],
+  "好了": [
+   "Done",
+   "Siap"
+  ],
+  "贴纸和自己写的字": [
+   "Stickers and your own words",
+   "Pelekat dan kata-kata anda"
+  ],
+  "改好了，按「套用改动，重新生成」": [
+   "Done. Tap \"Apply changes, remake\"",
+   "Siap. Tekan \"Guna perubahan, buat semula\""
+  ],
+  "先选照片。": [
+   "Choose photos first.",
+   "Pilih foto dahulu."
+  ],
+  "已经装饰了": [
+   "Photos decorated:",
+   "Foto dihias:"
+  ],
+  "怎么加贴纸": [
+   "How to add stickers",
+   "Cara tambah pelekat"
+  ],
+  "在下面选一个贴纸": [
+   "Pick a sticker below",
+   "Pilih pelekat di bawah"
+  ],
+  "用手指按住贴纸，拖到想放的地方": [
+   "Hold the sticker and drag it where you want",
+   "Tekan pelekat dan seret ke tempat yang anda mahu"
+  ],
+  "拉右下角的 ↻ 圆圈，可以放大和转向": [
+   "Pull the ↻ circle at the bottom right to resize and turn",
+   "Tarik bulatan ↻ di kanan bawah untuk besarkan dan pusing"
+  ],
+  "不要了？点左上角的 ✕": [
+   "Don't want it? Tap the ✕ at the top left",
+   "Tak mahu? Ketik ✕ di kiri atas"
+  ],
+  "贴纸不会挡到脸。放到脸上的话，会自动移开。": [
+   "Stickers never cover faces. If you drop one on a face, it moves away by itself.",
+   "Pelekat tidak akan tutup muka. Jika diletak atas muka, ia akan beralih sendiri."
+  ],
+  "写几句话": [
+   "Write a few words",
+   "Tulis beberapa patah kata"
+  ],
+  "第一次带妈妈来看海": [
+   "First time bringing Mum to the sea",
+   "Kali pertama bawa Mak ke laut"
+  ],
+  "写下这张照片的故事或心情（最多 40 个字）": [
+   "Write the story or feeling of this photo (up to 40 characters)",
+   "Tulis cerita atau perasaan foto ini (maksimum 40 aksara)"
+  ],
+  "字体、颜色、位置都会自动配好": [
+   "Font, colour and position are chosen for you",
+   "Fon, warna dan kedudukan dipilih untuk anda"
+  ],
+  "字只会出现在这张照片，不会挡到脸": [
+   "The words only appear on this photo and never cover faces",
+   "Kata-kata hanya muncul pada foto ini dan tidak tutup muka"
+  ],
+  "视频尺寸怎么选": [
+   "Which video size?",
+   "Saiz video mana?"
+  ],
+  "手机直着看": [
+   "Phone, held upright",
+   "Telefon, dipegang tegak"
+  ],
+  "抖音、Reels、小红书、Shorts": [
+   "TikTok, Reels, Xiaohongshu, Shorts",
+   "TikTok, Reels, Xiaohongshu, Shorts"
+  ],
+  "横着看": [
+   "Watched sideways",
+   "Ditonton melintang"
+  ],
+  "YouTube、电脑、电视": [
+   "YouTube, computer, TV",
+   "YouTube, komputer, TV"
+  ],
+  "方形": [
+   "Square",
+   "Segi empat sama"
+  ],
+  "Facebook、Instagram 贴文": [
+   "Facebook, Instagram posts",
+   "Hantaran Facebook, Instagram"
+  ],
+  "不知道选哪个？用 9:16 竖屏就对了。": [
+   "Not sure? 9:16 vertical is a safe choice.",
+   "Tak pasti? 9:16 menegak ialah pilihan selamat."
+  ],
+  "知道了": [
+   "Got it",
+   "Faham"
   ]
  },
  "patterns": [
@@ -2725,6 +2937,11 @@
    "^例如：(.+)$",
    "e.g. $1",
    "cth. $1"
+  ],
+  [
+   "^第 (\\d+) 张，共 (\\d+) 张$",
+   "Photo $1 of $2",
+   "Foto $1 daripada $2"
   ]
  ]
 }

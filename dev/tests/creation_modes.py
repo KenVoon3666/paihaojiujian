@@ -4,7 +4,7 @@ Checks
   - a new project starts with the mode question; both big cards are shown, AI is pre-selected
   - AI mode: 5 steps, no storyboard, Next works without typing anything, style picked by AI and changeable,
     a real MP4 is made, the mode is saved with the project
-  - Self mode: 6 steps (adds style), "let AI choose" button, storyboard before the video, real MP4, mode saved
+  - Self mode: 7 steps (adds style and the photo stickers/words step), "let AI choose" button, storyboard before the video, real MP4, mode saved
   - Back / Next keep what was typed and chosen
   - a saved draft reopens in its own mode at the photo step
   - no page errors; mode screen screenshots in zh / en / ms at phone size (output/mode_*.png)
@@ -91,7 +91,7 @@ async def self_mode(pg, url):
     print('Self mode')
     await fresh(pg, url); await pg.click('[data-a="new"]'); await pg.wait_for_timeout(300)
     await pg.click('[data-cm="self"]'); await pg.wait_for_timeout(300); st = await state(pg)
-    check(st['k'] == 'media' and st['n'] == 6 and '自己' in st['tag'], f'self card -> 6 steps ({st})')
+    check(st['k'] == 'media' and st['n'] == 7 and '自己' in st['tag'], f'self card -> 7 steps ({st})')
     await add_photos(pg); await pg.click('#wzNext'); await pg.wait_for_timeout(200)
     await pg.click('#wzNext'); await pg.wait_for_timeout(300)
     check((await state(pg))['k'] == 'style', 'self mode asks for a style')
@@ -103,6 +103,8 @@ async def self_mode(pg, url):
     check(await pg.evaluate("__S().draft.set.sty==='happy'&&document.querySelector('#stySel .on').dataset.sty==='happy'"), 'Back shows the chosen style')
     await pg.click('#wzNext'); await pg.wait_for_timeout(200)
     check(await pg.input_value('#desc') == '第一次去看海', 'text kept after Back / Next')
+    await pg.click('#wzNext'); await pg.wait_for_timeout(300); st = await state(pg)
+    check(st['k'] == 'deco' and '跳过' in st['btn'], f"sticker step can be skipped ({st['btn']})")
     await pg.click('#wzNext'); await pg.wait_for_timeout(300); st = await state(pg)
     check(st['k'] == 'fin', 'confirm page')
     await pg.click('#wzNext')
@@ -124,7 +126,7 @@ async def draft_reopen(pg, url):
     await pg.click('[data-a="home"]'); await pg.wait_for_timeout(600)
     did = await pg.evaluate("__S().draft.id")
     await pg.click(f'[data-open="{did}"]'); await pg.wait_for_timeout(600); st = await state(pg)
-    check(st['k'] == 'media' and st['cm'] == 'self' and st['n'] == 6, f'draft reopens at the photo step in self mode ({st})')
+    check(st['k'] == 'media' and st['cm'] == 'self' and st['n'] == 7, f'draft reopens at the photo step in self mode ({st})')
     check(await pg.evaluate("__S().draft.media.length") == 3, 'draft keeps its photos')
 
 async def shots(b, url):

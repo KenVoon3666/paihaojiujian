@@ -23,6 +23,7 @@ async def m():
     await pg.click('#modeSel button >> nth=1');await pg.wait_for_timeout(300)
     await pg.click('#wzNext');await pg.wait_for_timeout(300)
     await pg.click(f'[data-sty="{STYK}"]');await pg.click('#wzNext');await pg.fill('#place','Penang' if UI!='zh' else '槟城');await pg.click('#wzNext');await pg.wait_for_timeout(300)
+    await pg.click('#wzNext');await pg.wait_for_timeout(300)  # sticker step: skip
     await pg.click(f'#arA [data-v="{AR}"]');await pg.click(f'#slA [data-v="{LANG}"]');await pg.wait_for_timeout(200)
     await pg.screenshot(path=f'{OUT}/e_step4_{UI}.png',full_page=True)
     await pg.click('#wzNext')

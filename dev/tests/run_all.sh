@@ -17,5 +17,6 @@ $PY wide_layout.py
 $PY mixed_ratio.py
 $PY photo_layout.py
 $PY creation_modes.py
+$PY stickers.py
 $PY people_protect.py
 echo "ALL DONE — check output/ for screenshots and videos"
