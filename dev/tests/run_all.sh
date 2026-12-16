@@ -19,4 +19,5 @@ $PY photo_layout.py
 $PY creation_modes.py
 $PY stickers.py
 $PY people_protect.py
+$PY music_library.py
 echo "ALL DONE — check output/ for screenshots and videos"
