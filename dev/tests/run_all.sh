@@ -15,4 +15,6 @@ $PY styles.py
 $PY wide_layout.py
 [ -d media/mixed ] || $PY make_mixed_media.py
 $PY mixed_ratio.py
+$PY photo_layout.py
+$PY people_protect.py
 echo "ALL DONE — check output/ for screenshots and videos"

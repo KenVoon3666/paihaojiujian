@@ -1,6 +1,10 @@
 {
  "note": "Read-only export. The real table lives in index.html (UI_DICT / UI_PAT). Edit there.",
  "dict": {
+  "AI 正在找照片里的人": [
+   "AI is finding the people in your photos",
+   "AI sedang mencari orang dalam foto anda"
+  ],
   "这个文件是空的，打不开。": [
    "This file is empty and can't be opened.",
    "Fail ini kosong dan tidak boleh dibuka."
@@ -149,9 +153,9 @@
    "Photos and videos with a different shape",
    "Foto dan video yang bentuknya berbeza"
   ],
-  "智能：差不多的就填满，差很多的整张放中间、后面用模糊底。裁切填满：全部放大填满，边会被裁掉。模糊底：整张放中间，空的地方用模糊画面补。完整显示：整张放中间，空的地方是黑色。白边相框：像拍立得，一张张叠上去。": [
-   "Smart: close shapes fill the frame; very different ones sit in the middle on a blurred background. Crop to fill: everything fills the frame (edges are cut). Blurred background: the whole picture in the middle, gaps filled with a blur. Show whole: the whole picture in the middle, gaps are black. Photo frame: like Polaroids stacked one by one.",
-   "Pintar: bentuk hampir sama memenuhi skrin; yang jauh berbeza diletak di tengah dengan latar kabur. Potong penuh: semua memenuhi skrin (tepi dipotong). Latar kabur: seluruh gambar di tengah, ruang kosong diisi kabur. Tunjuk penuh: seluruh gambar di tengah, ruang kosong hitam. Bingkai foto: seperti Polaroid disusun satu demi satu."
+  "智能：差不多的就填满，差很多的整张放中间、后面用模糊底。裁切填满：全部放大填满，边会被裁掉。模糊底：整张放中间，空的地方用模糊画面补。完整显示：整张放中间，空的地方是黑色。白边相框：像拍立得，一张一张换上来。": [
+   "Smart: close shapes fill the frame; very different ones sit in the middle on a blurred background. Crop to fill: everything fills the frame (edges are cut). Blurred background: the whole picture in the middle, gaps filled with a blur. Show whole: the whole picture in the middle, gaps are black. Photo frame: like Polaroids, one after another.",
+   "Pintar: bentuk hampir sama memenuhi skrin; yang jauh berbeza diletak di tengah dengan latar kabur. Potong penuh: semua memenuhi skrin (tepi dipotong). Latar kabur: seluruh gambar di tengah, ruang kosong diisi kabur. Tunjuk penuh: seluruh gambar di tengah, ruang kosong hitam. Bingkai foto: seperti Polaroid, bertukar satu demi satu."
   ],
   "智能": [
    "Smart",
@@ -1597,9 +1601,9 @@
    "Landscape photos",
    "Foto melintang"
   ],
-  "填满：放大填满，慢慢横移扫过画面。白边相框：像拍立得，一张张叠上去。模糊底：整张放在中间": [
-   "Fill: zoom to fill and pan slowly. White frame: like instant photos stacking up. Blur: whole photo in the middle",
-   "Penuh: zum memenuhi skrin dan bergerak perlahan. Bingkai putih: macam foto segera bertindan. Kabur: seluruh foto di tengah"
+  "填满：放大填满，慢慢横移扫过画面。白边相框：像拍立得，一张一张换上来。模糊底：整张放在中间": [
+   "Fill: zoom to fill and pan slowly. White frame: like instant photos, one after another. Blur: whole photo in the middle",
+   "Penuh: zum memenuhi skrin dan bergerak perlahan. Bingkai putih: macam foto segera, satu demi satu. Kabur: seluruh foto di tengah"
   ],
   "填满": [
    "Fill",

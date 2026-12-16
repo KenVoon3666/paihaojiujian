@@ -20,6 +20,8 @@ Run from anywhere; each script finds the app at `../../index.html` and writes sc
 | `wide_layout.py` | Desktop width, no horizontal scroll | — |
 | `clip_analysis.py` | Video clip start picks the moving part (expects `ss` ≈ 4) | — |
 | `mixed_ratio.py` | Mixed shapes in one project, really rendered and decoded: 9:16+16:9, square, photos+videos, rotation metadata, mixed resolutions, all 5 fit modes, 8 videos at once, broken file, file gone at generate, full storage, ratio badge and warning. Checks size, not black, right way up, video moving. **Exits 1 on failure.** | optional case name filter, e.g. `rotation` |
+| `photo_layout.py` | Photos never pile up or overlap: 6 coloured photos, every frame mode × ratio × style, checks that only the current photo is visible mid-scene and near the end. Saves contact sheets `output/layout_*.png`. **Exits 1 on failure.** | optional name filter |
+| `people_protect.py` | Faces are never cut off or covered: test people carry 4 cyan dots on the face, all must stay visible at 5 moments per scene. Edge person, wide group, captions, title, watermark, card mode, AI boxes. `PHJ_ROOT=<folder>` runs it against another copy of the app. **Exits 1 on failure.** | optional name filter |
 | `make_mixed_media.py` | Makes the test files for `mixed_ratio.py` in `media/mixed/` (already there; rerun only if lost) | — |
 
 `media/` has the test set: `a2_dup.jpg` is a near-duplicate of `a1.jpg`, `c_blur.jpg` is blurred, and `v1.webm` has movement between 3 and 6 s.
