@@ -64,7 +64,7 @@ async def run_case(pg, url, name, files, ar, fit, before=None):
         if await pg.evaluate(f"__S().draft.media.length>={len(files)}&&__S().draft.media.every(m=>m._t||m.bad)") : break
     media = await pg.evaluate("__S().draft.media.map(m=>({name:m.name,w:m.w,h:m.h,dur:m.dur,bad:m.bad||0,err:m.err||''}))")
     await pg.evaluate(f"""(()=>{{const d=__S().draft;d.mode='life';d.ind=d.ind||'scenery';const s=d.set;s.ar='{ar}';s.frame='{fit}';s.look='natural';s.sty='';s.sub=false;s.title=false;s.end=false;s.music=false;s.wm='none';s.blur=false;s.board=true;s.q='1080';s.dur='auto'}})()""")
-    await pg.evaluate('wzGo(4)'); await pg.wait_for_timeout(200)
+    await pg.evaluate("wzGo('fin')"); await pg.wait_for_timeout(200)
     # keep the settings the test wants (step 4 may apply style defaults)
     await pg.evaluate(f"""(()=>{{const s=__S().draft.set;s.ar='{ar}';s.frame='{fit}';s.look='natural';s.sty='';s.sub=false;s.title=false;s.end=false;s.music=false;s.wm='none';s.board=true}})()""")
     if before: await pg.evaluate(before)
@@ -174,7 +174,7 @@ async def ratio_ui_case(pg, url):
         await pg.wait_for_timeout(500)
         if await pg.evaluate("__S().draft.media.every(m=>m._t||m.bad)"): break
     tag1 = await pg.evaluate("document.querySelector('#arTag').textContent")
-    await pg.evaluate('wzGo(4)'); await pg.click('#arA [data-v="169"]'); await pg.wait_for_timeout(200)
+    await pg.evaluate("wzGo('fin')"); await pg.click('#arA [data-v="169"]'); await pg.wait_for_timeout(200)
     toast = await pg.evaluate("document.querySelector('#toast').textContent"); tag2 = await pg.evaluate("document.querySelector('#arTag').textContent")
     fails = []
     if '9:16' not in tag1: fails.append(f'badge before change: {tag1!r}')

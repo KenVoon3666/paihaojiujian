@@ -101,7 +101,7 @@ async def run_case(pg, url, photos, name, files, ar, frame, extra, subs, title, 
         if await pg.evaluate(f"__S().draft.media.length>={len(files)}&&__S().draft.media.every(m=>m._t||m.err)"): break
     setup = f"""(()=>{{const d=__S().draft;d.mode='life';d.ind=d.ind||'scenery';const s=d.set;s.sty='';s.look='natural';s.ar='{ar}';s.frame='{frame}';s.sub={'true' if subs else 'false'};s.spos='low';s.sanim='fade';
       s.title={'true' if title else 'false'};s.end=false;s.music=false;s.wm='none';s.blur=false;s.board=true;s.q='1080';s.dur='auto';s.lang2='';{extra}}})()"""
-    await pg.evaluate(setup); await pg.evaluate('wzGo(4)'); await pg.wait_for_timeout(200); await pg.evaluate(setup)
+    await pg.evaluate(setup); await pg.evaluate("wzGo('fin')"); await pg.wait_for_timeout(200); await pg.evaluate(setup)
     await pg.click('#wzNext')
     for _ in range(80):
         await pg.wait_for_timeout(500)

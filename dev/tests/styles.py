@@ -17,7 +17,7 @@ async def m():
       await pg.evaluate(f"(()=>{{const d=__S().draft;applySty(d.set,'{k}');d.set.board=false;d.set.music=false}})()")
       plan=await pg.evaluate("(()=>{const d=__S().draft;const pl=fallbackPlan(d);const t=timeline({...d,plan:pl,set:d.set});return t.tl[2].t0})()")
       await pg.click('#wzNext') if await pg.evaluate("__S().view==='new'") else None
-      await pg.evaluate("wzGo(4)");await pg.click('#wzNext')
+      await pg.evaluate("wzGo('fin')");await pg.click('#wzNext')
       for i in range(120):
         await pg.wait_for_timeout(1000)
         if await pg.evaluate("__S().view==='res'&&!!(__S().proj&&__S().proj.video)"):break

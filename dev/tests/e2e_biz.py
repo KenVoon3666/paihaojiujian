@@ -13,6 +13,7 @@ async def m():
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda c: c.type=='error' and errs.append('console:'+c.text[:150]))
     await pg.goto(APP);await pg.evaluate(f"localStorage.setItem('phj-ui','{UI}')");await pg.reload();await pg.wait_for_timeout(600)
     await pg.click('[data-a="new"]') if await pg.locator('[data-a="new"]').count() else await pg.evaluate("newDraft()")
+    await pg.click('[data-cm="self"]');await pg.wait_for_timeout(300)
     await pg.set_input_files('#fAll',sorted(glob.glob(MEDIA+'/*.*g'))+[MEDIA+'/v1.webm']);
     for i in range(30):
       await pg.wait_for_timeout(1000)
@@ -20,8 +21,9 @@ async def m():
     print('media',await pg.evaluate("JSON.stringify(__S().draft.media.map(m=>[m.name,m.type,m.shp,m.lu,m.ss,m.hs&&m.hs.slice(0,6)]))"))
     await pg.click('#wzNext');await pg.wait_for_timeout(300)
     await pg.click('#modeSel button >> nth=0');await pg.wait_for_timeout(300)
-    await pg.click('#wzNext');await pg.click('#wzNext');await pg.wait_for_timeout(300)
-    await pg.click(f'[data-sty="{STYK}"]');await pg.evaluate("__S().draft.set.q='4k'");await pg.click(f'#arA [data-v="{AR}"]');await pg.click(f'#slA [data-v="{LANG}"]');await pg.wait_for_timeout(200)
+    await pg.click('#wzNext');await pg.wait_for_timeout(300)
+    await pg.click(f'[data-sty="{STYK}"]');await pg.click('#wzNext');await pg.click('#wzNext');await pg.wait_for_timeout(300)
+    await pg.evaluate("__S().draft.set.q='4k'");await pg.click(f'#arA [data-v="{AR}"]');await pg.click(f'#slA [data-v="{LANG}"]');await pg.wait_for_timeout(200)
     await pg.screenshot(path=f'{OUT}/e_step4_{UI}.png',full_page=True)
     await pg.click('#wzNext')
     for i in range(30):

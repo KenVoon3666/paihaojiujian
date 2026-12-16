@@ -16,10 +16,12 @@ async def m():
     await pg.click('[data-uil=en]');await pg.wait_for_timeout(1000)
     await pg.screenshot(path=str(OUT)+'/l1.png');print('home left:',await pg.evaluate(JS))
     await pg.click('text=+ New video');await pg.wait_for_timeout(500)
-    for st in range(1,5):
-      if st>1:
-        await pg.evaluate(f'wzGo({st})');await pg.wait_for_timeout(300)
-      print('step',st,await pg.evaluate(JS))
+    for cm in ['ai','self']:
+      await pg.evaluate(f"__S().draft.cmode='{cm}'")
+      for st in await pg.evaluate("flow()"):
+        await pg.evaluate(f"wzGo('{st}')");await pg.wait_for_timeout(300)
+        if st=='fin' and cm=='ai': await pg.click('[data-a="finSty"]');await pg.wait_for_timeout(200)
+        print('step',cm,st,await pg.evaluate(JS))
     await pg.screenshot(path=str(OUT)+'/l4.png')
     await pg.evaluate('openAI()');await pg.wait_for_timeout(300);print('ai',await pg.evaluate(JS));await pg.screenshot(path=str(OUT)+'/l5.png')
     print('errs',errs);await b.close()

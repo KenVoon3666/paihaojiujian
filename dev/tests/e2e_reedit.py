@@ -12,7 +12,7 @@ async def m():
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.goto(APP);await pg.evaluate("localStorage.setItem('phj-ui','zh')");await pg.reload();await pg.wait_for_timeout(600)
     await pg.click('[data-a="demo"]');await pg.wait_for_timeout(2500)
-    await pg.evaluate("__S().draft.set.board=false");await pg.evaluate("wzGo(4)");await pg.wait_for_timeout(300)
+    await pg.evaluate("__S().draft.set.board=false");await pg.evaluate("wzGo('fin')");await pg.wait_for_timeout(300)
     await pg.screenshot(path=str(OUT)+'/step4.png',full_page=True)
     await pg.click('#wzNext')
     for i in range(120):

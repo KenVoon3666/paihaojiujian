@@ -10,7 +10,7 @@ Run from anywhere; each script finds the app at `../../index.html` and writes sc
 
 | Script | What it checks | Args |
 |---|---|---|
-| `e2e.py` | Full journey, life mode: upload test media → analysis → storyboard → reorder → render → download | `UI STYLE SIZE SUBS`, e.g. `zh travel 916 zh+en` |
+| `e2e.py` | Full journey ("我想自己创作" mode), life mode: upload test media → analysis → storyboard → reorder → render → download | `UI STYLE SIZE SUBS`, e.g. `zh travel 916 zh+en` |
 | `e2e_biz.py` | Same in business mode, asks for 4K (expects a fallback on slow machines) | e.g. `ms product 11 ms` |
 | `e2e_ai.py` | AI path with a simulated Gemini reply that uses a duplicate photo (must be removed) | e.g. `zh travel 916 zh` |
 | `e2e_reedit.py` | Storyboard off → render → edit a caption → re-render → undo → reopen from home | — |
@@ -20,6 +20,7 @@ Run from anywhere; each script finds the app at `../../index.html` and writes sc
 | `wide_layout.py` | Desktop width, no horizontal scroll | — |
 | `clip_analysis.py` | Video clip start picks the moving part (expects `ss` ≈ 4) | — |
 | `mixed_ratio.py` | Mixed shapes in one project, really rendered and decoded: 9:16+16:9, square, photos+videos, rotation metadata, mixed resolutions, all 5 fit modes, 8 videos at once, broken file, file gone at generate, full storage, ratio badge and warning. Checks size, not black, right way up, video moving. **Exits 1 on failure.** | optional case name filter, e.g. `rotation` |
+| `creation_modes.py` | The two creation modes, driven by taps only: mode cards, AI flow (5 steps, no storyboard, real MP4), self flow (6 steps, storyboard, real MP4), Back/Next keep input, mode saved in IndexedDB, draft reopens in its mode, phone-width screenshots `output/mode_*.png`. **Exits 1 on failure.** | — |
 | `photo_layout.py` | Photos never pile up or overlap: 6 coloured photos, every frame mode × ratio × style, checks that only the current photo is visible mid-scene and near the end. Saves contact sheets `output/layout_*.png`. **Exits 1 on failure.** | optional name filter |
 | `people_protect.py` | Faces are never cut off or covered: test people carry 4 cyan dots on the face, all must stay visible at 5 moments per scene. Edge person, wide group, captions, title, watermark, card mode, AI boxes. `PHJ_ROOT=<folder>` runs it against another copy of the app. **Exits 1 on failure.** | optional name filter |
 | `make_mixed_media.py` | Makes the test files for `mixed_ratio.py` in `media/mixed/` (already there; rerun only if lost) | — |

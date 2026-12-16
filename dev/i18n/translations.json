@@ -1,6 +1,82 @@
 {
  "note": "Read-only export. The real table lives in index.html (UI_DICT / UI_PAT). Edit there.",
  "dict": {
+  "你想怎么做这个视频？": [
+   "How would you like to create your video?",
+   "Bagaimana anda mahu buat video anda?"
+  ],
+  "两种都可以做出好看的视频，之后还可以改。": [
+   "Both make a great video. You can change this later.",
+   "Kedua-duanya hasilkan video yang cantik. Boleh tukar kemudian."
+  ],
+  "让 AI 帮我全部做好": [
+   "Let AI Create Everything",
+   "Biar AI Buat Semuanya"
+  ],
+  "只要放进照片和视频，创意的部分交给 AI，帮你做好整条视频。": [
+   "Just upload your photos and videos. AI will take care of the creative decisions and make your video for you.",
+   "Muat naik foto dan video sahaja. AI akan buat keputusan kreatif dan siapkan video untuk anda."
+  ],
+  "我想自己创作": [
+   "Let Me Create My Own Video",
+   "Saya Mahu Cipta Video Sendiri"
+  ],
+  "我想自己决定怎么做，让照片和视频有我自己的味道。": [
+   "I want to make my own creative decisions and personalize my photos and video.",
+   "Saya mahu buat keputusan kreatif sendiri dan peribadikan foto serta video saya."
+  ],
+  "最简单": [
+   "Easiest",
+   "Paling mudah"
+  ],
+  "✨ AI 全自动": [
+   "✨ AI creates",
+   "✨ AI cipta"
+  ],
+  "🎨 自己创作": [
+   "🎨 My own",
+   "🎨 Cipta sendiri"
+  ],
+  "用 AI 全自动，下一步": [
+   "Let AI create — Next",
+   "Biar AI cipta — Seterusnya"
+  ],
+  "自己创作，下一步": [
+   "Create my own — Next",
+   "Cipta sendiri — Seterusnya"
+  ],
+  "✨ 让 AI 帮我选": [
+   "✨ Let AI choose for me",
+   "✨ Biar AI pilihkan"
+  ],
+  "最后确认一下": [
+   "One last check",
+   "Semakan terakhir"
+  ],
+  "看看尺寸和音乐。不用改的话，直接按「生成视频」。": [
+   "Check the size and music. If it all looks fine, just tap “Make video”.",
+   "Semak saiz dan muzik. Jika semua okey, terus tekan “Buat video”."
+  ],
+  "风格（AI 帮你选的）": [
+   "Style (picked by AI)",
+   "Gaya (dipilih AI)"
+  ],
+  "风格": [
+   "Style",
+   "Gaya"
+  ],
+  "改": [
+   "Change",
+   "Ubah"
+  ],
+  "更多设定（字幕、时长…）": [
+   "More settings (captions, length…)",
+   "Lagi tetapan (sari kata, tempoh…)"
+  ],
+  "AI 推荐：": [
+   "AI suggests: ",
+   "Cadangan AI: "
+  ],
   "AI 正在找照片里的人": [
    "AI is finding the people in your photos",
    "AI sedang mencari orang dalam foto anda"
